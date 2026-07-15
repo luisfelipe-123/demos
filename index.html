@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamping El Bosque | Santuario Natural de Alta Montaña</title>
+    
+    <!-- Google Fonts: Syne para títulos imponentes modernos, Inter para lectura fluida -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS para diseño fluido -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        syne: ['Syne', 'sans-serif'],
+                    },
+                    colors: {
+                        woods: {
+                            50: '#f2f6f3',
+                            100: '#e1ebe4',
+                            200: '#c5d8cb',
+                            300: '#9dbbac',
+                            400: '#719884',
+                            500: '#527c69',
+                            600: '#3e6151',
+                            700: '#324e41',
+                            800: '#23362d', // Verde bosque pino oscuro
+                            900: '#14201a', // Sombra del sotobosque
+                            950: '#0b120f', // Noche profunda entre árboles
+                        },
+                        cedar: {
+                            light: '#ebdccb',
+                            base: '#c19a6b', // Tonalidad madera de cedro
+                            dark: '#936d41',
+                            accent: '#dfba6b', // Oro forestal brillante
+                            mist: '#e5e9e6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- FontAwesome para iconografía natural y elegante -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .glass-nav {
+            background: rgba(11, 18, 15, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px rgba(255, 255, 255, 0.05) solid;
+        }
+        .forest-shadow {
+            box-shadow: 0 25px 60px -20px rgba(20, 32, 26, 0.6);
+        }
+        .hero-forest-mask {
+            background: linear-gradient(to bottom, rgba(11, 18, 15, 0.2) 0%, rgba(11, 18, 15, 0.96) 100%);
+        }
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b120f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3e6151;
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #dfba6b;
+        }
+    </style>
+</head>
+<body class="bg-woods-950 text-slate-100 font-sans overflow-x-hidden">
+
+    <!-- HEADER & NAVIGATION -->
+    <header class="fixed top-0 left-0 w-full z-40 transition-all duration-300 glass-nav border-b border-woods-900/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo con concepto orgánico -->
+            <a href="#" class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full border border-cedar-accent/50 flex items-center justify-center bg-woods-900 shadow-lg">
+                    <span class="text-cedar-accent text-lg"><i class="fa-solid fa-tree"></i></span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-syne text-lg tracking-wider font-extrabold text-white uppercase leading-none">El Bosque</span>
+                    <span class="text-[8px] tracking-[0.3em] uppercase text-cedar-accent font-semibold mt-1">Glamping • Santa Elena</span>
+                </div>
+            </a>
+
+            <!-- Menú de navegación escritorio -->
+            <nav class="hidden md:flex items-center space-x-8 text-[11px] uppercase tracking-widest font-semibold">
+                <a href="#filosofia" class="hover:text-cedar-accent transition-colors duration-200">El Santuario</a>
+                <a href="#cabanas" class="hover:text-cedar-accent transition-colors duration-200">Nidos & Cabañas</a>
+                <a href="#experiencias" class="hover:text-cedar-accent transition-colors duration-200">Experiencias</a>
+                <a href="#cotizador" class="hover:text-cedar-accent transition-colors duration-200">Calculadora</a>
+                <a href="#faq" class="hover:text-cedar-accent transition-colors duration-200">Preguntas</a>
+            </nav>
+
+            <!-- Acciones primarias -->
+            <div class="flex items-center space-x-4">
+                <a href="#cotizador" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-gradient-to-r from-cedar-base to-[#a3794b] text-woods-950 font-bold text-xs tracking-wider uppercase shadow-lg hover:shadow-cedar-accent/10 hover:scale-105 transition-all duration-300">
+                    <i class="fa-solid fa-calendar-check mr-2"></i>Reservar
+                </a>
+                
+                <a href="https://www.instagram.com/glampingelbosque/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cedar-accent transition-colors text-xl" title="Síguenos en Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <!-- Menú móvil botón -->
+                <button id="mobile-menu-btn" class="md:hidden text-white text-2xl focus:outline-none" aria-label="Abrir Menú">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-woods-950/98 border-b border-woods-900 px-4 pt-2 pb-6 space-y-3">
+            <a href="#filosofia" class="block py-2.5 px-4 rounded-lg hover:bg-woods-900 text-slate-200 uppercase tracking-wider text-xs font-medium">El Santuario</a>
+            <a href="#cabanas" class="block py-2.5 px-4 rounded-lg hover:bg-woods-900 text-slate-200 uppercase tracking-wider text-xs font-medium">Nidos & Cabañas</a>
+            <a href="#experiencias" class="block py-2.5 px-4 rounded-lg hover:bg-woods-900 text-slate-200 uppercase tracking-wider text-xs font-medium">Experiencias</a>
+            <a href="#cotizador" class="block py-2.5 px-4 rounded-lg bg-gradient-to-r from-cedar-base to-cedar-dark text-woods-950 uppercase tracking-wider text-xs font-bold text-center">¡Cotizar Estadía!</a>
+            <a href="#faq" class="block py-2.5 px-4 rounded-lg hover:bg-woods-900 text-slate-200 uppercase tracking-wider text-xs font-medium">Preguntas</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1920&q=80');">
+        <!-- Capa oscura e inmersiva del bosque -->
+        <div class="absolute inset-0 hero-forest-mask"></div>
+        
+        <!-- Efecto aura lumínica silvestre -->
+        <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-woods-500/10 rounded-full blur-[130px] pointer-events-none animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-cedar-accent/5 rounded-full blur-[150px] pointer-events-none animate-pulse" style="animation-delay: 2s;"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+            <!-- Insignia del Bosque -->
+            <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-woods-900/90 border border-cedar-accent/20 text-cedar-accent text-[11px] font-bold uppercase tracking-[0.25em] mb-6 shadow-md">
+                <i class="fa-solid fa-leaf mr-2 text-[10px]"></i> Un Santuario Oculto • Santa Elena, Antioquia
+            </span>
+
+            <!-- Título Principal -->
+            <h1 class="font-syne text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-none">
+                El Lujo de Perderse <br class="hidden sm:inline">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-cedar-light to-cedar-accent">Entre los Árboles</span>
+            </h1>
+
+            <!-- Copia Seductora -->
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 font-light mb-10 leading-relaxed">
+                Desconéctate del mundo bajo el susurro de pinos centenarios. Hospédate en refugios flotantes elevados y domos de cristal con jacuzzi privado y chimenea a leña, en el pulmón de niebla de Medellín.
+            </p>
+
+            <!-- Llamados a la Acción -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#cotizador" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-gradient-to-r from-cedar-base to-cedar-accent text-woods-950 font-bold text-xs tracking-wider uppercase shadow-xl hover:scale-105 transition-all duration-300">
+                    <i class="fa-solid fa-calculator mr-2.5 text-sm"></i>Cotizador en Vivo
+                </a>
+                <a href="#cabanas" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-woods-950/70 border border-slate-700 hover:border-cedar-accent hover:bg-woods-900/60 text-slate-100 font-bold text-xs tracking-wider uppercase transition-all duration-300">
+                    Explorar Cabañas
+                </a>
+            </div>
+
+            <!-- Servicios Rápidos con Iconos -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-20 pt-8 border-t border-woods-900/40">
+                <div class="flex flex-col items-center p-3">
+                    <div class="w-12 h-12 rounded-full bg-woods-900/85 border border-woods-800 flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-hot-tub-person text-cedar-accent text-lg"></i>
+                    </div>
+                    <span class="text-[10px] uppercase tracking-widest text-slate-300 font-semibold">Jacuzzi Climatizado</span>
+                </div>
+                <div class="flex flex-col items-center p-3">
+                    <div class="w-12 h-12 rounded-full bg-woods-900/85 border border-woods-800 flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-fire text-cedar-accent text-lg"></i>
+                    </div>
+                    <span class="text-[10px] uppercase tracking-widest text-slate-300 font-semibold">Chimenea de Leña</span>
+                </div>
+                <div class="flex flex-col items-center p-3">
+                    <div class="w-12 h-12 rounded-full bg-woods-900/85 border border-woods-800 flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-cloud-moon text-cedar-accent text-lg"></i>
+                    </div>
+                    <span class="text-[10px] uppercase tracking-widest text-slate-300 font-semibold">Techo Panorámico</span>
+                </div>
+                <div class="flex flex-col items-center p-3">
+                    <div class="w-12 h-12 rounded-full bg-woods-900/85 border border-woods-800 flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-paw text-cedar-accent text-lg"></i>
+                    </div>
+                    <span class="text-[10px] uppercase tracking-widest text-slate-300 font-semibold">Amigables con Mascotas</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Indicador scroll -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center text-slate-500">
+            <span class="text-[8px] tracking-[0.25em] uppercase mb-2">Descubrir</span>
+            <div class="w-5 h-9 border border-slate-700 rounded-full p-1">
+                <div class="w-1 h-1.5 bg-cedar-accent rounded-full mx-auto animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: THE PHILOSOPHY (EL SANTUARIO) -->
+    <section id="filosofia" class="py-24 bg-woods-900/10 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Collage Orgánico de Imágenes -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80" alt="Bosque de Pinos Santa Elena" class="rounded-2xl forest-shadow hover:scale-[1.02] transition-transform duration-500 w-full object-cover h-64">
+                        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80" alt="Neblina entre árboles" class="rounded-2xl forest-shadow hover:scale-[1.02] transition-transform duration-500 w-full object-cover h-48">
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <img src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=800&q=80" alt="Domo interior acogedor" class="rounded-2xl forest-shadow hover:scale-[1.02] transition-transform duration-500 w-full object-cover h-48">
+                        <img src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80" alt="Senderismo botánico" class="rounded-2xl forest-shadow hover:scale-[1.02] transition-transform duration-500 w-full object-cover h-64">
+                    </div>
+                </div>
+
+                <!-- Contenido Narrativo -->
+                <div class="lg:pl-8">
+                    <span class="text-cedar-accent uppercase tracking-[0.2em] text-xs font-bold block mb-3">La Magia del Silencio</span>
+                    <h2 class="font-syne text-3xl sm:text-5xl font-extrabold text-white mb-6 leading-tight">
+                        Donde la naturaleza se convierte en tu mayor lujo
+                    </h2>
+                    <p class="text-slate-300 font-light mb-6 leading-relaxed text-base">
+                        **Glamping El Bosque** no es solo un destino; es un portal hacia el descanso absoluto en Santa Elena. Inmersos en una reserva privada de bosque de niebla andino, cada espacio ha sido concebido para fundirse de forma armónica con las copas de los árboles, sin comprometer el confort de un resort cinco estrellas.
+                    </p>
+                    
+                    <div class="space-y-5">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-cedar-accent/10 flex items-center justify-center mt-1">
+                                <i class="fa-solid fa-snowflake text-cedar-accent"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-base font-bold text-white">Refugio Climático Perfecto</h4>
+                                <p class="text-slate-400 text-sm">Disfruta de la reconfortante frescura de la montaña con chimeneas internas y cobijas de lana térmica de alta densidad.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-cedar-accent/10 flex items-center justify-center mt-1">
+                                <i class="fa-solid fa-wind text-cedar-accent"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-base font-bold text-white">Privacidad Absoluta</h4>
+                                <p class="text-slate-400 text-sm">Nuestras suites están distanciadas por más de 50 metros de vegetación nativa para asegurar tu aislamiento y paz total.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-cedar-accent/10 flex items-center justify-center mt-1">
+                                <i class="fa-solid fa-mug-hot text-cedar-accent"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-base font-bold text-white">Desayuno Campestre a la Cama</h4>
+                                <p class="text-slate-400 text-sm">Despierta con aromas a chocolate artesanal y panes calientes servidos directamente en el deck de tu cabaña.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: ACCOMMODATIONS (NUESTROS REFUGIOS) -->
+    <section id="cabanas" class="py-24 bg-woods-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cedar-accent uppercase tracking-[0.2em] text-xs font-bold block mb-3">Tus Noches de Ensueño</span>
+                <h2 class="font-syne text-3xl sm:text-5xl font-extrabold text-white mb-4">Nuestras Suites en el Bosque</h2>
+                <p class="text-slate-400 font-light">Estructuras de diseño integradas con maderas finas y terrazas flotantes que te harán levitar sobre el sotobosque.</p>
+            </div>
+
+            <!-- Grid de Hospedajes -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Suite 1: Refugio Helechos -->
+                <div class="glass-card rounded-2xl overflow-hidden hover:scale-[1.02] transition-all duration-300 flex flex-col h-full forest-shadow group">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=800&q=80" alt="Refugio Helechos" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-woods-900 text-cedar-accent border border-cedar-accent/30 text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Favorito Natural</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 id="dome1-name" class="font-syne text-xl font-bold text-white mb-2">Refugio Helechos (Nido)</h3>
+                            <p class="text-slate-400 text-xs font-light mb-4">Domo geodésico íntimo con deck suspendido sobre una hondonada de helechos gigantes. Perfecto para reconexión íntima y romanticismo.</p>
+                            
+                            <!-- Atributos -->
+                            <div class="flex flex-wrap gap-1.5 mb-6">
+                                <span class="text-[9px] uppercase tracking-wider bg-woods-900 text-slate-300 px-2 py-1 rounded-md"><i class="fa-solid fa-cloud-sun text-cedar-accent mr-1"></i>Vista Sutil</span>
+                                <span class="text-[9px] uppercase tracking-wider bg-woods-900 text-slate-300 px-2 py-1 rounded-md"><i class="fa-solid fa-wind text-cedar-accent mr-1"></i>Catamarán</span>
+                                <span class="text-[9px] uppercase tracking-wider bg-woods-900 text-slate-300 px-2 py-1 rounded-md"><i class="fa-solid fa-mug-hot text-cedar-accent mr-1"></i>Desayuno VIP</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="border-t border-woods-900 pb-4 pt-4 flex items-center justify-between mb-6">
+                                <span class="text-slate-400 text-[10px] uppercase tracking-widest">Desde</span>
+                                <span class="text-lg font-bold text-cedar-accent"><span id="dome1-price-display">$320.000</span> <span class="text-[11px] font-normal text-slate-400">/ noche</span></span>
+                            </div>
+                            <a href="#cotizador" onclick="selectSuite(0)" class="w-full inline-flex items-center justify-center py-3 rounded-xl bg-woods-900 hover:bg-cedar-base hover:text-woods-950 text-slate-200 font-bold text-xs uppercase tracking-wider transition-all duration-300">
+                                Cotizar Hospedaje
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suite 2: Cabaña Ancestral -->
+                <div class="glass-card rounded-2xl overflow-hidden hover:scale-[1.02] transition-all duration-300 flex flex-col h-full forest-shadow group">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=800&q=80" alt="Cabaña Ancestral" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-cedar-base text-woods-950 text-[10px] font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wider">Cabaña Alpina</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 id="dome2-name" class="font-syne text-xl font-bold text-white mb-2">Cabaña Ancestral</h3>
+                            <p class="text-slate-400 text-xs font-light mb-4">Chalet elevado de dos niveles en pino canadiense. Cuenta con un majestuoso jacuzzi exterior de hidromasaje y una chimenea rústica.</p>
+                            
+                            <!-- Atributos -->
+                            <div class="flex flex-wrap gap-1.5 mb-6">
+                                <span class="text-[9px] uppercase tracking-wider bg-woods-900 text-slate-300 px-2 py-1 rounded-md"><i class="fa-solid fa-hot-tub-person text-cedar-accent mr-1"></i>Jacuzzi Privado</span>
+                                <span class="text-[9px] uppercase tracking-wider bg-woods-900 text-slate-300 px-2 py-1 rounded-md"><i class="fa-solid fa-fire text-cedar-accent mr-1"></i>Chimenea</span>
+                                <span class="text-[9px] uppercase tracking-wider bg-woods-900 text-slate-300 px-2 py-1 rounded-md"><i class="fa-solid fa-bed text-cedar-accent mr-1"></i>Cama Queen</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="border-t border-woods-900 pb-4 pt-4 flex items-center justify-between mb-6">
+                                <span class="text-slate-400 text-[10px] uppercase tracking-widest">Desde</span>
+                                <span class="text-lg font-bold text-cedar-accent"><span id="dome2-price-display">$450.000</span> <span class="text-[11px] font-normal text-slate-400">/ noche</span></span>
+                            </div>
+                            <a href="#cotizador" onclick="selectSuite(1)" class="w-full inline-flex items-center justify-center py-3 rounded-xl bg-woods-900 hover:bg-cedar-base hover:text-woods-950 text-slate-200 font-bold text-xs uppercase tracking-wider transition-all duration-300">
+                                Cotizar Hospedaje
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suite 3: Domo Secuoya Premium -->
+                <div class="glass-card rounded-2xl overflow-hidden hover:scale-[1.02] transition-all duration-300 flex flex-col h-full forest-shadow group">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80" alt="Domo Secuoya Premium" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-gradient-to-r from-cedar-accent to-cedar-dark text-woods-950 text-[10px] font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wider">Máximo Lujo</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 id="dome3-name" class="font-syne text-xl font-bold text-white mb-2">Domo Secuoya Premium</h3>
+                            <p class="text-slate-400 text-xs font-light mb-4">Domo de cristal panorámico súper amplio, ubicado bajo una secuoya centenaria. Ofrece deck de 50 metros, asador a gas y telescopio astronómico.</p>
+                            
+                            <!-- Atributos -->
+                            <div class="flex flex-wrap gap-1.5 mb-6">
+                                <span class="text-[9px] uppercase tracking-wider bg-woods-900 text-slate-300 px-2 py-1 rounded-md"><i class="fa-solid fa-wand-magic-sparkles text-cedar-accent mr-1"></i>Vino Premium</span>
+                                <span class="text-[9px] uppercase tracking-wider bg-woods-900 text-slate-300 px-2 py-1 rounded-md"><i class="fa-solid fa-pizza-slice text-cedar-accent mr-1"></i>Asador Pro</span>
+                                <span class="text-[9px] uppercase tracking-wider bg-woods-900 text-slate-300 px-2 py-1 rounded-md"><i class="fa-solid fa-binoculars text-cedar-accent mr-1"></i>Telescopio</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="border-t border-woods-900 pb-4 pt-4 flex items-center justify-between mb-6">
+                                <span class="text-slate-400 text-[10px] uppercase tracking-widest">Desde</span>
+                                <span class="text-lg font-bold text-cedar-accent"><span id="dome3-price-display">$590.000</span> <span class="text-[11px] font-normal text-slate-400">/ noche</span></span>
+                            </div>
+                            <a href="#cotizador" onclick="selectSuite(2)" class="w-full inline-flex items-center justify-center py-3 rounded-xl bg-woods-900 hover:bg-cedar-base hover:text-woods-950 text-slate-200 font-bold text-xs uppercase tracking-wider transition-all duration-300">
+                                Cotizar Hospedaje
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: EXPERIENCE & ADD-ONS (PLANES DEL BOSQUE) -->
+    <section id="experiencias" class="py-24 bg-woods-900/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cedar-accent uppercase tracking-[0.2em] text-xs font-bold block mb-3">Momento de Conectar</span>
+                <h2 class="font-syne text-3xl sm:text-5xl font-extrabold text-white mb-4">Experiencias y Detalles Adicionales</h2>
+                <p class="text-slate-400 font-light">Completa tu inmersión silvestre con rituales, comidas y experiencias románticas curadas especialmente para la montaña.</p>
+            </div>
+
+            <!-- Grid de Experiencias -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Plan 1 -->
+                <div class="glass-card p-6 rounded-2xl border-l-4 border-cedar-base flex flex-col justify-between hover:scale-[1.01] transition-all">
+                    <div>
+                        <div class="w-10 h-10 rounded-full bg-cedar-base/10 flex items-center justify-center mb-4 text-cedar-accent">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                        <h4 id="plan1-name" class="font-syne text-base font-bold text-white mb-2">Pícnic Romántico del Bosque</h4>
+                        <p class="text-slate-400 text-[11px] font-light mb-4">Cesta artesanal con quesos premium, carnes maduradas, botella de vino selecto, fresas achocolatadas y decoración con velas en el prado.</p>
+                    </div>
+                    <div class="flex justify-between items-center pt-4 border-t border-woods-900/50">
+                        <span class="text-[10px] uppercase tracking-widest text-slate-400 font-medium">Inversión</span>
+                        <span id="plan1-price-display" class="text-xs font-extrabold text-cedar-accent">$150.000</span>
+                    </div>
+                </div>
+
+                <!-- Plan 2 -->
+                <div class="glass-card p-6 rounded-2xl border-l-4 border-cedar-base flex flex-col justify-between hover:scale-[1.01] transition-all">
+                    <div>
+                        <div class="w-10 h-10 rounded-full bg-cedar-base/10 flex items-center justify-center mb-4 text-cedar-accent">
+                            <i class="fa-solid fa-mountain-hiking"></i>
+                        </div>
+                        <h4 id="plan2-name" class="font-syne text-base font-bold text-white mb-2">Senderismo & Conexión Botánica</h4>
+                        <p class="text-slate-400 text-[11px] font-light mb-4">Caminata ecológica guiada por biólogos locales a través de senderos del bosque nativo. Incluye infusión caliente de plantas aromáticas.</p>
+                    </div>
+                    <div class="flex justify-between items-center pt-4 border-t border-woods-900/50">
+                        <span class="text-[10px] uppercase tracking-widest text-slate-400 font-medium">Inversión</span>
+                        <span id="plan2-price-display" class="text-xs font-extrabold text-cedar-accent">$80.000</span>
+                    </div>
+                </div>
+
+                <!-- Plan 3 -->
+                <div class="glass-card p-6 rounded-2xl border-l-4 border-cedar-base flex flex-col justify-between hover:scale-[1.01] transition-all">
+                    <div>
+                        <div class="w-10 h-10 rounded-full bg-cedar-base/10 flex items-center justify-center mb-4 text-cedar-accent">
+                            <i class="fa-solid fa-fire-burner"></i>
+                        </div>
+                        <h4 id="plan3-name" class="font-syne text-base font-bold text-white mb-2">Noche de Fogata & S'mores</h4>
+                        <p class="text-slate-400 text-[11px] font-light mb-4">Kit de leña seca aromática premium, masmelos gigantes, galletas trituradas, chocolates locales y una botella pequeña de licor artesanal.</p>
+                    </div>
+                    <div class="flex justify-between items-center pt-4 border-t border-woods-900/50">
+                        <span class="text-[10px] uppercase tracking-widest text-slate-400 font-medium">Inversión</span>
+                        <span id="plan3-price-display" class="text-xs font-extrabold text-cedar-accent">$95.000</span>
+                    </div>
+                </div>
+
+                <!-- Plan 4 -->
+                <div class="glass-card p-6 rounded-2xl border-l-4 border-cedar-base flex flex-col justify-between hover:scale-[1.01] transition-all">
+                    <div>
+                        <div class="w-10 h-10 rounded-full bg-cedar-base/10 flex items-center justify-center mb-4 text-cedar-accent">
+                            <i class="fa-solid fa-spa"></i>
+                        </div>
+                        <h4 id="plan4-name" class="font-syne text-base font-bold text-white mb-2">Masaje Relajante Dual</h4>
+                        <p class="text-slate-400 text-[11px] font-light mb-4">Sesión de masaje corporal completo de 50 min para la pareja, realizada en tu terraza por terapeutas certificadas con aceites tibios.</p>
+                    </div>
+                    <div class="flex justify-between items-center pt-4 border-t border-woods-900/50">
+                        <span class="text-[10px] uppercase tracking-widest text-slate-400 font-medium">Inversión</span>
+                        <span id="plan4-price-display" class="text-xs font-extrabold text-cedar-accent">$180.000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: LIVE CALCULATOR & BOOKING FORM -->
+    <section id="cotizador" class="py-24 bg-gradient-to-b from-woods-950 to-woods-900 relative">
+        <div class="absolute inset-0 bg-cover bg-center opacity-5 mix-blend-overlay" style="background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=80');"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cedar-accent uppercase tracking-[0.2em] text-xs font-bold block mb-3">Cotizador Inteligente</span>
+                <h2 class="font-syne text-3xl sm:text-5xl font-extrabold text-white mb-4">Calcula tu Estadía en el Bosque</h2>
+                <p class="text-slate-300 font-light text-sm sm:text-base">Selecciona tus fechas, escoge tu suite favorita y añade los planes que deseas disfrutar. Verás un desglose transparente que podrás enviar directamente a nuestro WhatsApp.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Formulario interactivo (7 columnas) -->
+                <div class="lg:col-span-7 bg-woods-950/90 p-6 sm:p-8 rounded-3xl border border-woods-800 shadow-xl">
+                    <h3 class="font-syne text-xl font-bold text-white mb-6 flex items-center">
+                        <i class="fa-solid fa-tree-deciduous text-cedar-accent mr-3"></i>Datos de Reserva
+                    </h3>
+                    
+                    <form id="booking-form" class="space-y-6" onsubmit="event.preventDefault();">
+                        
+                        <!-- Nombre y Celular -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="guest-name" class="block text-[11px] uppercase tracking-widest text-slate-300 font-semibold mb-2">Nombre Completo</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                        <i class="fa-solid fa-user text-xs"></i>
+                                    </span>
+                                    <input type="text" id="guest-name" required placeholder="Ej: Marcela Gaviria" class="w-full bg-woods-900 border border-woods-800 focus:border-cedar-base rounded-xl py-3 pl-10 pr-4 text-white placeholder-slate-600 focus:outline-none transition-colors">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="guest-phone" class="block text-[11px] uppercase tracking-widest text-slate-300 font-semibold mb-2">Número Móvil</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                        <i class="fa-solid fa-phone text-xs"></i>
+                                    </span>
+                                    <input type="tel" id="guest-phone" required placeholder="Ej: 300 1234567" class="w-full bg-woods-900 border border-woods-800 focus:border-cedar-base rounded-xl py-3 pl-10 pr-4 text-white placeholder-slate-600 focus:outline-none transition-colors">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Selector de Refugio -->
+                        <div>
+                            <label for="suite-select" class="block text-[11px] uppercase tracking-widest text-slate-300 font-semibold mb-2">Selecciona tu Refugio</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                    <i class="fa-solid fa-tree text-xs"></i>
+                                </span>
+                                <select id="suite-select" class="w-full bg-woods-900 border border-woods-800 focus:border-cedar-base rounded-xl py-3 pl-10 pr-4 text-white focus:outline-none transition-colors appearance-none cursor-pointer">
+                                    <option value="0" selected>Refugio Helechos (Nido)</option>
+                                    <option value="1">Cabaña Ancestral (Chalet)</option>
+                                    <option value="2">Domo Secuoya Premium (VIP)</option>
+                                </select>
+                                <span class="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 pointer-events-none">
+                                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Fechas de Estadía -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="checkin-date" class="block text-[11px] uppercase tracking-widest text-slate-300 font-semibold mb-2">Llegada (Check-In)</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                        <i class="fa-solid fa-calendar-plus text-xs"></i>
+                                    </span>
+                                    <input type="date" id="checkin-date" required class="w-full bg-woods-900 border border-woods-800 focus:border-cedar-base rounded-xl py-3 pl-10 pr-4 text-white focus:outline-none transition-colors cursor-pointer">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="checkout-date" class="block text-[11px] uppercase tracking-widest text-slate-300 font-semibold mb-2">Salida (Check-Out)</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                        <i class="fa-solid fa-calendar-minus text-xs"></i>
+                                    </span>
+                                    <input type="date" id="checkout-date" required class="w-full bg-woods-900 border border-woods-800 focus:border-cedar-base rounded-xl py-3 pl-10 pr-4 text-white focus:outline-none transition-colors cursor-pointer">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Checkboxes de Planes Adicionales -->
+                        <div>
+                            <span class="block text-[11px] uppercase tracking-widest text-slate-300 font-semibold mb-4">Planes del Bosque Adicionales</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                
+                                <label class="flex items-start p-3 bg-woods-900 border border-woods-800 hover:border-cedar-base/30 rounded-xl cursor-pointer select-none transition-all">
+                                    <input type="checkbox" id="addon-1" class="accent-cedar-base w-5 h-5 rounded mt-0.5 mr-3">
+                                    <div class="flex-grow">
+                                        <span class="block text-xs font-bold text-white leading-tight">Pícnic Romántico</span>
+                                        <span class="text-[10px] text-cedar-accent mt-0.5 block font-semibold">+ $150.000</span>
+                                    </div>
+                                </label>
+
+                                <label class="flex items-start p-3 bg-woods-900 border border-woods-800 hover:border-cedar-base/30 rounded-xl cursor-pointer select-none transition-all">
+                                    <input type="checkbox" id="addon-2" class="accent-cedar-base w-5 h-5 rounded mt-0.5 mr-3">
+                                    <div class="flex-grow">
+                                        <span class="block text-xs font-bold text-white leading-tight">Senderismo Guiado</span>
+                                        <span class="text-[10px] text-cedar-accent mt-0.5 block font-semibold">+ $80.000</span>
+                                    </div>
+                                </label>
+
+                                <label class="flex items-start p-3 bg-woods-900 border border-woods-800 hover:border-cedar-base/30 rounded-xl cursor-pointer select-none transition-all">
+                                    <input type="checkbox" id="addon-3" class="accent-cedar-base w-5 h-5 rounded mt-0.5 mr-3">
+                                    <div class="flex-grow">
+                                        <span class="block text-xs font-bold text-white leading-tight">Kit Fogata & S'mores</span>
+                                        <span class="text-[10px] text-cedar-accent mt-0.5 block font-semibold">+ $95.000</span>
+                                    </div>
+                                </label>
+
+                                <label class="flex items-start p-3 bg-woods-900 border border-woods-800 hover:border-cedar-base/30 rounded-xl cursor-pointer select-none transition-all">
+                                    <input type="checkbox" id="addon-4" class="accent-cedar-base w-5 h-5 rounded mt-0.5 mr-3">
+                                    <div class="flex-grow">
+                                        <span class="block text-xs font-bold text-white leading-tight">Masaje Relajante Dual</span>
+                                        <span class="text-[10px] text-cedar-accent mt-0.5 block font-semibold">+ $180.000</span>
+                                    </div>
+                                </label>
+
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- Recibo Virtual / Liquidación (5 columnas) -->
+                <div class="lg:col-span-5 bg-woods-900 p-6 sm:p-8 rounded-3xl border border-cedar-base/20 shadow-xl flex flex-col justify-between self-stretch h-full">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-woods-800 pb-4 mb-6">
+                            <h3 class="font-syne text-base font-bold text-white flex items-center">
+                                <i class="fa-solid fa-file-invoice text-cedar-accent mr-3"></i>Tu Cotización
+                            </h3>
+                            <span class="bg-woods-950 text-[9px] uppercase font-bold tracking-wider px-2.5 py-1 text-slate-400 rounded border border-woods-800">Pre-Factura</span>
+                        </div>
+
+                        <!-- Líneas de Detalles Calculados -->
+                        <div class="space-y-4 text-sm">
+                            
+                            <!-- Concepto Habitación -->
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span id="receipt-dome-name" class="font-semibold text-white block text-xs sm:text-sm">Refugio Helechos (Nido)</span>
+                                    <span class="text-[11px] text-slate-400 font-light block mt-0.5">Precio Base por Noche</span>
+                                </div>
+                                <span id="receipt-dome-base-price" class="font-bold text-slate-100">$320.000</span>
+                            </div>
+
+                            <!-- Total Noches -->
+                            <div class="flex justify-between items-center border-b border-woods-800/50 pb-3">
+                                <span class="text-slate-400 text-xs font-light">Noches Seleccionadas</span>
+                                <span id="receipt-nights-count" class="font-semibold text-slate-100 text-xs">1 Noche(s)</span>
+                            </div>
+
+                            <!-- Subtotal Base -->
+                            <div class="flex justify-between items-center pt-1">
+                                <span class="text-slate-400 text-xs font-light">Subtotal Refugio</span>
+                                <span id="receipt-accommodation-total" class="font-bold text-slate-100">$320.000</span>
+                            </div>
+
+                            <!-- Adicionales en el recibo -->
+                            <div id="receipt-addons-container" class="space-y-2 border-t border-b border-woods-800/50 py-3 my-3">
+                                <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold block">Adicionales Elegidos:</span>
+                                <div id="receipt-addons-list" class="space-y-1.5 text-xs text-slate-300">
+                                    <span class="text-slate-500 italic block text-[11px]">No has seleccionado adicionales</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gran Total y Envío por WhatsApp -->
+                    <div class="mt-8 pt-6 border-t border-woods-800">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="text-xs uppercase tracking-widest font-bold text-white">Total Estimado</span>
+                            <span id="receipt-grand-total" class="text-2xl font-extrabold text-cedar-accent">$320.000</span>
+                        </div>
+
+                        <!-- Botón Reservar -->
+                        <button type="button" onclick="submitReservationToWhatsApp()" class="w-full flex items-center justify-center py-4 px-6 rounded-2xl bg-[#25D366] hover:bg-[#21b759] text-white font-bold text-xs tracking-wider uppercase shadow-lg transition-all duration-300 hover:scale-[1.02]">
+                            <i class="fa-brands fa-whatsapp text-lg mr-3"></i>Enviar Reserva a WhatsApp
+                        </button>
+                        <p class="text-center text-[10px] text-slate-500 mt-3 font-light leading-relaxed">
+                            Esto abrirá un canal directo con nuestro asesor de reservas cargando un mensaje pre-formateado con los detalles seleccionados.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: TESTIMONIALS -->
+    <section class="py-24 bg-woods-900/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cedar-accent uppercase tracking-[0.2em] text-xs font-bold block mb-3">Historias Reales</span>
+                <h2 class="font-syne text-3xl sm:text-5xl font-extrabold text-white mb-4">Experiencias en El Bosque</h2>
+                <p class="text-slate-400 font-light">Mira la calificación y comentarios de parejas reales que han decidido escapar a la serenidad de Santa Elena.</p>
+            </div>
+
+            <!-- Testimonios Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonio 1 -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center text-cedar-accent space-x-1 mb-6">
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                        </div>
+                        <p class="text-slate-300 font-light italic mb-6 leading-relaxed text-sm">
+                            "Dormir escuchando el viento entre las ramas de pino y despertar cubiertos por la neblina fue reconfortante. El jacuzzi climatizado de la Cabaña Ancestral estaba perfectamente caliente. Excelente atención por WhatsApp."
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-11 h-11 rounded-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80');"></div>
+                        <div>
+                            <span class="block text-xs font-bold text-white">Isabella Mejía</span>
+                            <span class="text-[10px] text-cedar-accent uppercase tracking-wider">Huésped Domo Secuoya</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 2 -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center text-cedar-accent space-x-1 mb-6">
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                        </div>
+                        <p class="text-slate-300 font-light italic mb-6 leading-relaxed text-sm">
+                            "Es el mejor glamping pet-friendly que hemos visitado cerca de Medellín. El sendero botánico nos encantó y los masajes duales son de otro mundo. Sin duda volveremos."
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-11 h-11 rounded-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&q=80');"></div>
+                        <div>
+                            <span class="block text-xs font-bold text-white">David Salazar</span>
+                            <span class="text-[10px] text-cedar-accent uppercase tracking-wider">Huésped Cabaña Ancestral</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 3 -->
+                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center text-cedar-accent space-x-1 mb-6">
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                        </div>
+                        <p class="text-slate-300 font-light italic mb-6 leading-relaxed text-sm">
+                            "Elegimos el Refugio Helechos junto al pícnic romántico para nuestro aniversario. La leña aromática y el kit de s'mores hicieron que la velada fuera mágica bajo las estrellas."
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-11 h-11 rounded-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80');"></div>
+                        <div>
+                            <span class="block text-xs font-bold text-white">Sofía Arango</span>
+                            <span class="text-[10px] text-cedar-accent uppercase tracking-wider">Huésped Refugio Helechos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: FAQ -->
+    <section id="faq" class="py-24 bg-woods-950">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-cedar-accent uppercase tracking-[0.2em] text-xs font-bold block mb-3">Resuelve tus Dudas</span>
+                <h2 class="font-syne text-3xl sm:text-5xl font-extrabold text-white mb-4">Preguntas Frecuentes</h2>
+                <p class="text-slate-400 font-light">Toda la información clave para que prepares tu aventura de montaña.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none transition-all" onclick="toggleAccordion(this)">
+                        <span class="font-bold text-white text-sm sm:text-base">¿Cómo se llega a Glamping El Bosque?</span>
+                        <span class="text-cedar-accent text-base"><i class="fa-solid fa-plus transition-transform duration-300"></i></span>
+                    </button>
+                    <div class="accordion-panel max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-woods-900/40">
+                        <p class="p-6 text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+                            Nos encontramos ubicados en la vereda El Placer, corregimiento de Santa Elena, a unos 40 minutos de Medellín. La vía de acceso está pavimentada casi en su totalidad; no es obligatorio el uso de un carro 4x4. Al confirmar la reserva, te suministraremos el mapa de GPS exacto y vídeos informativos.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none transition-all" onclick="toggleAccordion(this)">
+                        <span class="font-bold text-white text-sm sm:text-base">¿Cuáles son las horas de Check-In y Check-Out?</span>
+                        <span class="text-cedar-accent text-base"><i class="fa-solid fa-plus transition-transform duration-300"></i></span>
+                    </button>
+                    <div class="accordion-panel max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-woods-900/40">
+                        <p class="p-6 text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+                            El ingreso a las suites (Check-In) inicia a partir de las 3:00 PM para asegurar la correcta desinfección de los jacuzzis. El retiro de las cabañas (Check-Out) debe completarse a las 11:30 AM del día siguiente.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none transition-all" onclick="toggleAccordion(this)">
+                        <span class="font-bold text-white text-sm sm:text-base">¿Qué tipo de clima hace en Santa Elena?</span>
+                        <span class="text-cedar-accent text-base"><i class="fa-solid fa-plus transition-transform duration-300"></i></span>
+                    </button>
+                    <div class="accordion-panel max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-woods-900/40">
+                        <p class="p-6 text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+                            Al estar a unos 2.400 metros de altitud, el clima es templado de montaña y tiende a ser bastante frío (oscila entre 9°C y 17°C). Recomendamos traer abrigos cómodos, chaquetas impermeables y ropa abrigada para la noche. Cada habitación cuenta con chimenea o calefactor térmico.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none transition-all" onclick="toggleAccordion(this)">
+                        <span class="font-bold text-white text-sm sm:text-base">¿Ofrecen parqueadero y seguridad privada?</span>
+                        <span class="text-cedar-accent text-base"><i class="fa-solid fa-plus transition-transform duration-300"></i></span>
+                    </button>
+                    <div class="accordion-panel max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-woods-900/40">
+                        <p class="p-6 text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
+                            Sí. Contamos con un parqueadero privado cerrado gratuito para todos nuestros huéspedes y un sistema de vigilancia con cámaras y personal de seguridad las 24 horas del día dentro del perímetro de la reserva forestal.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-woods-950 border-t border-woods-900/60 pt-16 pb-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <!-- Columna 1: Marca -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-9 h-9 rounded-full border border-cedar-accent/30 flex items-center justify-center bg-woods-900">
+                            <span class="text-cedar-accent text-sm"><i class="fa-solid fa-tree"></i></span>
+                        </div>
+                        <span class="font-syne text-lg tracking-wider font-extrabold text-white uppercase">El Bosque</span>
+                    </div>
+                    <p class="text-slate-400 text-xs sm:text-sm font-light leading-relaxed max-w-sm">
+                        La desconexión rústica más lujosa de Medellín. El silencio de las copas de los árboles combinados con jacuzzis infinitos y fogatas privadas.
+                    </p>
+                </div>
+
+                <!-- Columna 2: Links Rápidos -->
+                <div>
+                    <h5 class="text-[10px] uppercase tracking-[0.2em] text-white font-bold mb-4">Explorar</h5>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+                        <li><a href="#filosofia" class="hover:text-cedar-accent transition-colors">El Santuario</a></li>
+                        <li><a href="#cabanas" class="hover:text-cedar-accent transition-colors">Habitaciones</a></li>
+                        <li><a href="#experiencias" class="hover:text-cedar-accent transition-colors">Experiencias</a></li>
+                        <li><a href="#cotizador" class="hover:text-cedar-accent transition-colors">Cotizador</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Datos de Contacto -->
+                <div>
+                    <h5 class="text-[10px] uppercase tracking-[0.2em] text-white font-bold mb-4">Contacto</h5>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+                        <li><i class="fa-solid fa-location-dot text-cedar-accent mr-2 text-xs"></i>Santa Elena, Antioquia</li>
+                        <li><i class="fa-solid fa-envelope text-cedar-accent mr-2 text-xs"></i>reservas@glampingelbosque.com</li>
+                        <li><i class="fa-brands fa-instagram text-cedar-accent mr-2 text-xs"></i>@glampingelbosque</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Licencia y Derechos -->
+            <div class="border-t border-woods-900/60 pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500">
+                <p>&copy; 2026 Glamping El Bosque. Todos los derechos reservados. Vive momentos memorables.</p>
+                <div class="flex space-x-4 mt-4 sm:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Términos de Servicio</a>
+                    <a href="#" class="hover:text-white transition-colors">Privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING ACTIONS -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col space-y-3">
+        <!-- Botón Flotante Whatsapp -->
+        <a id="floating-whatsapp-btn" href="#cotizador" class="w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-xl hover:bg-[#21b759] hover:scale-110 transition-all duration-300" title="Escríbenos directamente">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+        </a>
+        
+        <!-- Botón Configuración de Propietario (Acceso a Consola) -->
+        <button onclick="toggleOwnerModal()" class="w-10 h-10 rounded-full bg-woods-900 border border-cedar-accent/40 text-cedar-accent flex items-center justify-center shadow-xl hover:bg-woods-800 transition-all duration-300 self-end animate-none" title="Ajustes de Precios del Administrador">
+            <i class="fa-solid fa-sliders text-xs animate-none"></i>
+        </button>
+    </div>
+
+    <!-- MODAL DE CONFIGURACIÓN DEL PROPIETARIO (LOCALSTORAGE) -->
+    <div id="owner-modal" class="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 hidden">
+        <div class="bg-woods-950 border border-cedar-accent/30 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative overflow-y-auto max-h-[90vh]">
+            <button onclick="toggleOwnerModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="mb-6">
+                <h4 class="font-syne text-xl font-bold text-white flex items-center">
+                    <i class="fa-solid fa-sliders text-cedar-accent mr-3"></i>Ajustes Administrativos
+                </h4>
+                <p class="text-[11px] text-slate-400 mt-1">Configura las tarifas, divisa y teléfono de reservas en tiempo real. Los cambios se persisten de forma inmediata en el navegador actual.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Teléfono Celular de reservas -->
+                <div>
+                    <label class="block text-[10px] uppercase tracking-widest text-slate-300 mb-1.5 font-bold">WhatsApp Destinatario (Ej: 573100000000)</label>
+                    <input type="text" id="cfg-phone" class="w-full bg-woods-900 border border-woods-800 rounded-xl py-2.5 px-4 text-white text-xs focus:outline-none focus:border-cedar-base">
+                </div>
+
+                <!-- Divisa monetaria -->
+                <div>
+                    <label class="block text-[10px] uppercase tracking-widest text-slate-300 mb-1.5 font-bold">Divisa Local (Ej: COP, USD, $, MXN)</label>
+                    <input type="text" id="cfg-currency" class="w-full bg-woods-900 border border-woods-800 rounded-xl py-2.5 px-4 text-white text-xs focus:outline-none focus:border-cedar-base">
+                </div>
+
+                <!-- Tarifas Base Refugios -->
+                <div class="border-t border-woods-800 pt-3">
+                    <span class="block text-[11px] uppercase tracking-widest text-cedar-accent mb-2 font-bold font-syne">Tarifas por Noche</span>
+                    <div class="grid grid-cols-1 gap-3">
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">Refugio Helechos (Nido)</label>
+                            <input type="number" id="cfg-dome1-price" class="w-full bg-woods-900 border border-woods-800 rounded-xl py-2 px-3 text-white text-xs focus:outline-none focus:border-cedar-base">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">Cabaña Ancestral</label>
+                            <input type="number" id="cfg-dome2-price" class="w-full bg-woods-900 border border-woods-800 rounded-xl py-2 px-3 text-white text-xs focus:outline-none focus:border-cedar-base">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-400 mb-1">Domo Secuoya Premium</label>
+                            <input type="number" id="cfg-dome3-price" class="w-full bg-woods-900 border border-woods-800 rounded-xl py-2 px-3 text-white text-xs focus:outline-none focus:border-cedar-base">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarifas Complementos -->
+                <div class="border-t border-woods-800 pt-3">
+                    <span class="block text-[11px] uppercase tracking-widest text-cedar-accent mb-2 font-bold font-syne">Tarifas de Planes</span>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[9px] text-slate-400 mb-1">Pícnic Romántico</label>
+                            <input type="number" id="cfg-plan1-price" class="w-full bg-woods-900 border border-woods-800 rounded-xl py-2 px-3 text-white text-xs focus:outline-none focus:border-cedar-base">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] text-slate-400 mb-1">Senderismo Botánico</label>
+                            <input type="number" id="cfg-plan2-price" class="w-full bg-woods-900 border border-woods-800 rounded-xl py-2 px-3 text-white text-xs focus:outline-none focus:border-cedar-base">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] text-slate-400 mb-1">Kit Fogata & S'mores</label>
+                            <input type="number" id="cfg-plan3-price" class="w-full bg-woods-900 border border-woods-800 rounded-xl py-2 px-3 text-white text-xs focus:outline-none focus:border-cedar-base">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] text-slate-400 mb-1">Masaje Relajante</label>
+                            <input type="number" id="cfg-plan4-price" class="w-full bg-woods-900 border border-woods-800 rounded-xl py-2 px-3 text-white text-xs focus:outline-none focus:border-cedar-base">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones Acción Modal -->
+                <div class="flex gap-3 pt-4 border-t border-woods-800">
+                    <button onclick="saveOwnerConfig()" class="flex-grow py-3 rounded-xl bg-gradient-to-r from-cedar-base to-cedar-accent text-woods-950 font-bold text-[11px] uppercase tracking-wider">Guardar Configuración</button>
+                    <button onclick="resetOwnerConfig()" class="py-3 px-4 rounded-xl bg-woods-900 hover:bg-woods-800 text-slate-400 text-[11px] font-bold uppercase tracking-wider">Restablecer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        
+        // Configuración inicial por defecto basada en Glamping El Bosque, Santa Elena, Antioquia
+        const DEFAULT_CONFIG = {
+            whatsappPhone: '573100000000', // Modificable por el administrador
+            currency: 'COP',
+            domes: [
+                { id: 0, name: 'Refugio Helechos (Nido)', price: 320000 },
+                { id: 1, name: 'Cabaña Ancestral (Chalet)', price: 450000 },
+                { id: 2, name: 'Domo Secuoya Premium (VIP)', price: 590000 }
+            ],
+            addons: [
+                { id: 1, name: 'Pícnic Romántico del Bosque', price: 150000 },
+                { id: 2, name: 'Senderismo & Conexión Botánica', price: 80000 },
+                { id: 3, name: 'Noche de Fogata & S\'mores', price: 95000 },
+                { id: 4, name: 'Masaje Relajante Dual', price: 180000 }
+            ]
+        };
+
+        // Instanciar o cargar la configuración actual de localStorage
+        let activeConfig = JSON.parse(localStorage.getItem('bosque_cfg')) || DEFAULT_CONFIG;
+
+        // Estado interno de la cotización
+        let selectedSuiteId = 0;
+        let numNights = 1;
+
+        // Carga inicial al inicializar ventana
+        window.onload = function() {
+            initDatePickers();
+            applyConfigToDOM();
+            updateCalculator();
+            registerDOMEvents();
+        };
+
+        function initDatePickers() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+
+            const formatISOStr = (dateObj) => dateObj.toISOString().split('T')[0];
+
+            const checkInInput = document.getElementById('checkin-date');
+            const checkOutInput = document.getElementById('checkout-date');
+
+            checkInInput.value = formatISOStr(today);
+            checkInInput.min = formatISOStr(today);
+            
+            checkOutInput.value = formatISOStr(tomorrow);
+            checkOutInput.min = formatISOStr(tomorrow);
+        }
+
+        function registerDOMEvents() {
+            // Toggler del menú móvil
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Cerrar menú móvil al dar click en un link de navegación
+            mobileMenu.querySelectorAll('a').forEach(anchor => {
+                anchor.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Escuchar cambios en selector de suites
+            document.getElementById('suite-select').addEventListener('change', function(e) {
+                selectedSuiteId = parseInt(e.target.value);
+                updateCalculator();
+            });
+
+            // Forzar que el checkout sea posterior al checkin
+            document.getElementById('checkin-date').addEventListener('change', function() {
+                const checkinVal = new Date(this.value);
+                const checkoutInput = document.getElementById('checkout-date');
+                
+                const limitCheckout = new Date(checkinVal);
+                limitCheckout.setDate(limitCheckout.getDate() + 1);
+                
+                checkoutInput.min = limitCheckout.toISOString().split('T')[0];
+                if (new Date(checkoutInput.value) <= checkinVal) {
+                    checkoutInput.value = limitCheckout.toISOString().split('T')[0];
+                }
+                
+                calculateNights();
+                updateCalculator();
+            });
+
+            // Escuchar alteración de fecha salida
+            document.getElementById('checkout-date').addEventListener('change', function() {
+                calculateNights();
+                updateCalculator();
+            });
+
+            // Vincular escuchadores a los complementos opcionales
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`addon-${i}`).addEventListener('change', updateCalculator);
+            }
+        }
+
+        function calculateNights() {
+            const checkInDate = new Date(document.getElementById('checkin-date').value);
+            const checkOutDate = new Date(document.getElementById('checkout-date').value);
+
+            if (isNaN(checkInDate) || isNaN(checkOutDate) || checkOutDate <= checkInDate) {
+                numNights = 1;
+                return;
+            }
+
+            const difference = checkOutDate.getTime() - checkInDate.getTime();
+            numNights = Math.ceil(difference / (1000 * 3600 * 24));
+        }
+
+        function applyConfigToDOM() {
+            // Suites precios y nombres
+            document.getElementById('dome1-name').innerText = activeConfig.domes[0].name;
+            document.getElementById('dome1-price-display').innerText = formatCurrency(activeConfig.domes[0].price);
+
+            document.getElementById('dome2-name').innerText = activeConfig.domes[1].name;
+            document.getElementById('dome2-price-display').innerText = formatCurrency(activeConfig.domes[1].price);
+
+            document.getElementById('dome3-name').innerText = activeConfig.domes[2].name;
+            document.getElementById('dome3-price-display').innerText = formatCurrency(activeConfig.domes[2].price);
+
+            // Adicionales nombres y tarifas
+            for (let i = 1; i <= 4; i++) {
+                const addonInfo = activeConfig.addons[i - 1];
+                document.getElementById(`plan${i}-name`).innerText = addonInfo.name;
+                document.getElementById(`plan${i}-price-display`).innerText = formatCurrency(addonInfo.price);
+
+                // Elementos dentro del formulario de cotización
+                const checkLabel = document.getElementById(`addon-${i}`).nextElementSibling;
+                checkLabel.querySelector('span:nth-child(1)').innerText = addonInfo.name;
+                checkLabel.querySelector('span:nth-child(2)').innerText = "+ " + formatCurrency(addonInfo.price);
+            }
+
+            // Actualizar opciones del select
+            const selectOptions = document.getElementById('suite-select').options;
+            selectOptions[0].text = activeConfig.domes[0].name;
+            selectOptions[1].text = activeConfig.domes[1].name;
+            selectOptions[2].text = activeConfig.domes[2].name;
+        }
+
+        // Seleccionar suite de forma rápida al pulsar las tarjetas superiores
+        function selectSuite(id) {
+            selectedSuiteId = id;
+            document.getElementById('suite-select').value = id;
+            updateCalculator();
+            // Deslizar con suavidad al cotizador
+            document.getElementById('cotizador').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function formatCurrency(value) {
+            return '$' + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + ' ' + activeConfig.currency;
+        }
+
+        function updateCalculator() {
+            const currentSuite = activeConfig.domes[selectedSuiteId];
+            
+            // Renderizar nombre de suite y precio base
+            document.getElementById('receipt-dome-name').innerText = currentSuite.name;
+            document.getElementById('receipt-dome-base-price').innerText = formatCurrency(currentSuite.price);
+            document.getElementById('receipt-nights-count').innerText = `${numNights} Noche(s)`;
+
+            const totalAccommodation = currentSuite.price * numNights;
+            document.getElementById('receipt-accommodation-total').innerText = formatCurrency(totalAccommodation);
+
+            // Sumar adicionales
+            let totalAddons = 0;
+            const chosenAddons = [];
+            const listContainer = document.getElementById('receipt-addons-list');
+            listContainer.innerHTML = '';
+
+            for (let i = 1; i <= 4; i++) {
+                const checkElement = document.getElementById(`addon-${i}`);
+                if (checkElement && checkElement.checked) {
+                    const addonSpec = activeConfig.addons[i - 1];
+                    totalAddons += addonSpec.price;
+                    chosenAddons.push(addonSpec);
+
+                    // Insertar fila al desglose
+                    const row = document.createElement('div');
+                    row.className = 'flex justify-between items-center text-slate-300';
+                    row.innerHTML = `
+                        <span>🌲 ${addonSpec.name}</span>
+                        <span>${formatCurrency(addonSpec.price)}</span>
+                    `;
+                    listContainer.appendChild(row);
+                }
+            }
+
+            if (chosenAddons.length === 0) {
+                listContainer.innerHTML = `<span class="text-slate-500 italic block text-[11px]">No has seleccionado adicionales</span>`;
+            }
+
+            // Liquidar gran total
+            const grandTotal = totalAccommodation + totalAddons;
+            document.getElementById('receipt-grand-total').innerText = formatCurrency(grandTotal);
+        }
+
+        function submitReservationToWhatsApp() {
+            const gName = document.getElementById('guest-name').value.trim();
+            const gPhone = document.getElementById('guest-phone').value.trim();
+            const checkIn = document.getElementById('checkin-date').value;
+            const checkOut = document.getElementById('checkout-date').value;
+
+            // Validación de campos
+            if (!gName || !gPhone) {
+                triggerToastAlert("Por favor, ingresa tu Nombre y Teléfono Móvil para poder realizar la cotización.", "error");
+                return;
+            }
+
+            // Procesar desgloses
+            const activeSuite = activeConfig.domes[selectedSuiteId];
+            const accomTotal = activeSuite.price * numNights;
+
+            let addOnsText = "";
+            let addOnsTotalVal = 0;
+
+            for (let i = 1; i <= 4; i++) {
+                const checker = document.getElementById(`addon-${i}`);
+                if (checker && checker.checked) {
+                    const addData = activeConfig.addons[i - 1];
+                    addOnsText += `   ✦ ${addData.name} (${formatCurrency(addData.price)})\n`;
+                    addOnsTotalVal += addData.price;
+                }
+            }
+
+            if (!addOnsText) addOnsText = "   ✦ Ninguno\n";
+
+            const finalPriceSum = accomTotal + addOnsTotalVal;
+
+            // Compilar mensaje pulcro para WhatsApp con emojis del bosque
+            const whatsAppMessage = 
+`¡Hola *Glamping El Bosque*! 🌲✨
+Me gustaría cotizar / reservar una estancia con los siguientes detalles:
+
+👤 *DATOS DEL SOLICITANTE:*
+• *Nombre:* ${gName}
+• *Móvil:* ${gPhone}
+
+🏠 *ALOJAMIENTO EN SANTA ELENA:*
+• *Suite elegida:* ${activeSuite.name}
+• *Llegada (Check-In):* ${checkIn}
+• *Salida (Check-Out):* ${checkOut}
+• *Estadía:* ${numNights} Noche(s)
+
+🪵 *COMPLEMENTOS ADICIONALES:*
+${addOnsText}
+💰 *LIQUIDACIÓN ESTIMADA:*
+• *Gran Total:* ${formatCurrency(finalPriceSum)}
+
+¿Me podrían confirmar disponibilidad para estas fechas? Quedo muy atento. ¡Muchas gracias!`;
+
+            const parsedMessage = encodeURIComponent(whatsAppMessage);
+            const destinationURL = `https://api.whatsapp.com/send?phone=${activeConfig.whatsappPhone}&text=${parsedMessage}`;
+
+            // Redirigir a WhatsApp
+            window.open(destinationURL, '_blank');
+        }
+
+        // Toggler de los acordeones FAQ
+        function toggleAccordion(button) {
+            const panel = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (panel.style.maxHeight && panel.style.maxHeight !== '0px') {
+                panel.style.maxHeight = '0px';
+                icon.className = 'fa-solid fa-plus transition-transform duration-300';
+            } else {
+                panel.style.maxHeight = panel.scrollHeight + 'px';
+                icon.className = 'fa-solid fa-minus transition-transform duration-300';
+            }
+        }
+
+        function triggerToastAlert(msg, level = "success") {
+            const alertBox = document.createElement('div');
+            alertBox.className = `fixed top-24 left-1/2 -translate-x-1/2 z-50 p-4 rounded-xl shadow-2xl text-xs font-bold flex items-center space-x-3 transition-opacity duration-300 ${
+                level === 'error' ? 'bg-red-950 border border-red-500/50 text-red-200' : 'bg-woods-900 border border-cedar-base/50 text-white'
+            }`;
+            alertBox.innerHTML = `
+                <i class="fa-solid ${level === 'error' ? 'fa-triangle-exclamation text-red-400' : 'fa-circle-check text-cedar-accent'} text-base"></i>
+                <span>${msg}</span>
+            `;
+            document.body.appendChild(alertBox);
+            
+            setTimeout(() => {
+                alertBox.style.opacity = '0';
+                setTimeout(() => alertBox.remove(), 300);
+            }, 3500);
+        }
+
+        // Abrir/cerrar modal de propietario
+        function toggleOwnerModal() {
+            const modal = document.getElementById('owner-modal');
+            modal.classList.toggle('hidden');
+
+            if (!modal.classList.contains('hidden')) {
+                // Rellenar entradas con variables activas
+                document.getElementById('cfg-phone').value = activeConfig.whatsappPhone;
+                document.getElementById('cfg-currency').value = activeConfig.currency;
+                
+                document.getElementById('cfg-dome1-price').value = activeConfig.domes[0].price;
+                document.getElementById('cfg-dome2-price').value = activeConfig.domes[1].price;
+                document.getElementById('cfg-dome3-price').value = activeConfig.domes[2].price;
+
+                document.getElementById('cfg-plan1-price').value = activeConfig.addons[0].price;
+                document.getElementById('cfg-plan2-price').value = activeConfig.addons[1].price;
+                document.getElementById('cfg-plan3-price').value = activeConfig.addons[2].price;
+                document.getElementById('cfg-plan4-price').value = activeConfig.addons[3].price;
+            }
+        }
+
+        function saveOwnerConfig() {
+            activeConfig.whatsappPhone = document.getElementById('cfg-phone').value.trim();
+            activeConfig.currency = document.getElementById('cfg-currency').value.trim() || 'COP';
+
+            activeConfig.domes[0].price = parseFloat(document.getElementById('cfg-dome1-price').value) || 0;
+            activeConfig.domes[1].price = parseFloat(document.getElementById('cfg-dome2-price').value) || 0;
+            activeConfig.domes[2].price = parseFloat(document.getElementById('cfg-dome3-price').value) || 0;
+
+            activeConfig.addons[0].price = parseFloat(document.getElementById('cfg-plan1-price').value) || 0;
+            activeConfig.addons[1].price = parseFloat(document.getElementById('cfg-plan2-price').value) || 0;
+            activeConfig.addons[2].price = parseFloat(document.getElementById('cfg-plan3-price').value) || 0;
+            activeConfig.addons[3].price = parseFloat(document.getElementById('cfg-plan4-price').value) || 0;
+
+            // Guardar configuración localmente
+            localStorage.setItem('bosque_cfg', JSON.stringify(activeConfig));
+            
+            applyConfigToDOM();
+            updateCalculator();
+            toggleOwnerModal();
+            triggerToastAlert("La configuración de tarifas de Glamping El Bosque se actualizó con éxito.");
+        }
+
+        // Restablecer valores de fábrica
+        function resetOwnerConfig() {
+            activeConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+            localStorage.removeItem('bosque_cfg');
+            applyConfigToDOM();
+            updateCalculator();
+            toggleOwnerModal();
+            triggerToastAlert("Configuración restablecida a los valores iniciales predeterminados.");
+        }
+    </script>
+</body>
+</html>
